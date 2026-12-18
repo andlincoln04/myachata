@@ -69,10 +69,14 @@ function finish() {
 
 const stage = $('stage'), canvases = [$('inside'), $('outside')];
 let k = 1, ratio = 1;
+const bezel = $('bezel');
 function resize() {
-  k = Math.min(innerWidth / SCENE.w, innerHeight / SCENE.h);
+  // On a wide window the game sits in a phone frame; on a real phone it fills the screen.
+  const framed = innerWidth / innerHeight > .6, pad = framed ? 56 : 0;
+  document.documentElement.classList.toggle('framed', framed);
+  k = Math.min((innerWidth - pad) / SCENE.w, (innerHeight - pad) / SCENE.h);
   ratio = k * Math.min(devicePixelRatio || 1, 3);
-  stage.style.transform = `scale(${k}) translate(-50%,-50%)`;
+  stage.style.transform = bezel.style.transform = `scale(${k}) translate(-50%,-50%)`;
   for (const c of canvases) { c.width = Math.round(SCENE.w * ratio); c.height = Math.round(SCENE.h * ratio); }
 }
 addEventListener('resize', resize); resize();
