@@ -1,0 +1,1 @@
+Rive web runtime @rive-app/canvas-advanced-lite 2.60.0, MIT license. https://github.com/rive-app/rive-wasm

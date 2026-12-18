@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#4F3F96">
+<title>Мячата</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+  html,body { margin:0; height:100%; overflow:hidden; overscroll-behavior:none; background:linear-gradient(#E9EEE4 51%,#2C7A63 51% 89%,#CF8443 89%) }
+  #stage { position:absolute; left:50%; top:50%; width:390px; height:844px; transform-origin:0 0; touch-action:none; user-select:none; -webkit-user-select:none; color:#F7F6EC; font:500 20px/1.4 "Golos Text",system-ui,sans-serif; text-align:center }
+  #stage > svg { overflow:visible } #stage > svg, #stage > canvas { position:absolute; inset:0; width:390px; height:844px; pointer-events:none }
+  .big { font-family:"Dela Gothic One",system-ui,sans-serif; font-weight:400 }
+  #score { position:absolute; left:24px; top:52px; margin:0; font-size:44px; line-height:1.2; color:#F7F6EC; text-shadow:0 2px 0 #3A2766 }
+  #time { position:absolute; right:24px; top:62px; margin:0; font-size:26px; line-height:1.4; color:#F7F6EC; text-shadow:0 2px 0 #3A2766; font-variant-numeric:tabular-nums }
+  #time.low { color:#FFB36B }
+  #sound { position:absolute; left:173px; top:60px; width:44px; height:44px; padding:10px; border:0; border-radius:12px; background:none; color:#F7F6EC; cursor:pointer }
+  #sound:hover { background:#F7F6EC26 } #sound[aria-pressed=true] .waves { display:none } #sound[aria-pressed=false] .cross { display:none }
+  #plus { position:absolute; left:262px; top:330px; font-size:40px; color:#FFD27A; text-shadow:0 2px 0 #3A2766; opacity:0 }
+  .screen { position:absolute; inset:0; pointer-events:none } .screen[hidden] { display:none }
+  .screen h1, .screen p { position:absolute; left:0; right:0; margin:0 }
+  .main { position:absolute; left:24px; width:342px; height:64px; border:0; border-radius:20px; background:#FFB52E; color:#14241F; font:400 24px/1 "Dela Gothic One",system-ui,sans-serif; cursor:pointer; pointer-events:auto; transition:background .15s,transform .1s }
+  .main:hover { background:#FFC352 } .main:active { transform:scale(.97) } .main:disabled { opacity:.6 }
+  :focus-visible { outline:3px solid #14241F; outline-offset:3px }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg viewBox="0 0 390 844" aria-hidden="true"><g id="gym"></g><g id="shadows"></g><g id="trail"></g><g id="back"></g></svg>
+  <canvas id="inside"></canvas>
+  <svg viewBox="0 0 390 844" id="front" aria-hidden="true"></svg>
+  <canvas id="outside"></canvas>
+  <div id="play" hidden><p id="score" class="big">0</p><p id="time" class="big">1:00</p></div>
+  <span id="plus" class="big" aria-hidden="true">+1</span>
+  <button id="sound" aria-label="Выключить звук" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+  <section class="screen" id="begin">
+    <h1 class="big" style="top:462px;font-size:62px;line-height:1.2">Мячата</h1>
+    <p style="top:542px" id="hint">Смахните мячик вверх,<br>в кольцо. На всё 60 секунд</p>
+    <button class="main" id="start" style="top:640px" disabled>Загрузка</button>
+  </section>
+  <section class="screen" id="result" hidden>
+    <p class="big" id="total" style="top:440px;font-size:92px;line-height:1.2">0</p>
+    <p id="word" style="top:546px;font-size:24px;font-weight:600">попаданий</p>
+    <p id="best" style="top:582px;font-size:18px"></p>
+    <button class="main" id="again" style="top:634px">Ещё раз</button>
+  </section>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script type="module" src="game/main.js"></script>
+</body>
+</html>
